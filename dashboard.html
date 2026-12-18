@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1a">
+<title>Dashboard | CDCS</title>
+<meta name="description" content="CDCS: Consistent Distributed Cache System. Strong consistency, fault-tolerant storage, and predictable performance.">
+<meta property="og:title" content="Dashboard | CDCS">
+<meta property="og:image" content="dashboard-1.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='%23c8f169'/%3E%3Cpath d='M16 3l11 6-11 6L5 9z' fill='%23e3ff9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/playlist" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="dashboard">
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="CDCS home">CDCS</a>
+    <nav class="links" aria-label="Primary"><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html" class="active">Dashboard</a><a href="docs.html">Docs</a></nav>
+    <a class="btn nav-cta" href="CDCS.zip" download>Get Started &#8599;</a>
+    <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="mobile" id="mobile"><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a class="btn" href="CDCS.zip" download>Get Started &#8599;</a></div>
+</header>
+
+<main>
+  <header class="phead"><div class="container">
+    <h1>Dashboard</h1>
+    <p class="sub">The live dashboard: Raft control plane, 2Q cache inspector, and storage plane.</p>
+  </div></header>
+  <section class="pbody"><div class="container ">
+    <div class="carousel" id="car" aria-roledescription="carousel"><div class="viewport" id="vp"><button class="cbtn prev" aria-label="Previous image">&lsaquo;</button><button class="cbtn next" aria-label="Next image">&rsaquo;</button></div><div class="cfoot"><span id="count"></span><div class="dots" id="dots"></div></div></div>
+    <nav class="pager" aria-label="Pages"><a class="rv" href="performance.html"><span>&larr; Previous</span><b>Performance</b></a><a class="nx rv" href="docs.html"><span>Next &rarr;</span><b>Docs</b></a></nav>
+  </div></section>
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="ftop">
+      <div><a class="brand" href="index.html">CDCS</a><p>Consistent Distributed Cache System</p><span class="tag">v0.1.0</span></div>
+      <div><h4>Product</h4><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a></div>
+      <div><h4>Connect</h4>
+        <a href="mailto:cdcs.off@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/krish-bhattad-2925a5386" target="_blank" rel="noreferrer">Krish Bhattad on LinkedIn</a>
+        <a href="https://www.linkedin.com/in/omisha-iyer-17a78a397" target="_blank" rel="noreferrer">Omisha Iyer on LinkedIn</a>
+        <a href="https://github.com/omisha123/CDCS" target="_blank" rel="noreferrer">GitHub</a></div>
+    </div>
+    <p class="copy">&copy; CDCS 2026. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="totop" id="top" aria-label="Back to top">&uarr;</button>
+<script src="script.js"></script>
+</body>
+</html>

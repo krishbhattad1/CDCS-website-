@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1a">
+<title>CDCS | Consistent Distributed Cache System</title>
+<meta name="description" content="CDCS: Consistent Distributed Cache System. Strong consistency, fault-tolerant storage, and predictable performance.">
+<meta property="og:title" content="CDCS | Consistent Distributed Cache System">
+<meta property="og:image" content="dashboard-1.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='%23c8f169'/%3E%3Cpath d='M16 3l11 6-11 6L5 9z' fill='%23e3ff9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/playlist" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="home">
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="CDCS home">CDCS</a>
+    <nav class="links" aria-label="Primary"><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a></nav>
+    <a class="btn nav-cta" href="CDCS.zip" download>Get Started &#8599;</a>
+    <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="mobile" id="mobile"><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a class="btn" href="CDCS.zip" download>Get Started &#8599;</a></div>
+</header>
+
+<main>
+  <section class="hero" id="product">
+    <h1><span>Consistent Distributed</span><span>Cache System</span></h1>
+    <p class="tagline">Raft consensus. Reed-Solomon erasure coding. No stale reads, no split-brain.</p>
+    <div class="actions">
+      <a class="btn" href="CDCS.zip" download>Get Started &#8599;</a>
+      <a class="textlink" href="architecture.html">See how it works &rarr;</a>
+    </div>
+    <div class="cluster">
+      <svg id="iso" viewBox="-420 -175 840 555" role="group" aria-label="Interactive CDCS cluster. Select a node to take it down and watch the leader re-elect."></svg>
+    </div>
+  </section>
+
+  <section class="pad" id="numbers" style="padding-top:40px">
+    <div class="container"><div class="stats">
+      <div class="stat rv"><b>5</b><span>Raft nodes in the quorum</span></div>
+      <div class="stat rv"><b>4+2</b><span>Reed-Solomon shards</span></div>
+      <div class="stat rv"><b>0</b><span>Single points of failure</span></div>
+      <div class="stat rv"><b>2</b><span>Standby nodes ready to step in</span></div>
+    </div></div>
+  </section>
+
+  <section class="pad" id="explore">
+    <div class="container"><h2>Explore CDCS</h2><div class="xgrid"><a class="xcard rv" href="what-is-cdcs.html"><span class="n">01</span><h3>Product</h3><p>What CDCS is and the guarantees it makes.</p><span class="go">Open &rarr;</span></a><a class="xcard rv" href="features.html"><span class="n">02</span><h3>Features</h3><p>The design decisions behind the cache.</p><span class="go">Open &rarr;</span></a><a class="xcard rv" href="architecture.html"><span class="n">03</span><h3>Architecture</h3><p>How the components fit together.</p><span class="go">Open &rarr;</span></a><a class="xcard rv" href="performance.html"><span class="n">04</span><h3>Performance</h3><p>Guarantees and benchmark figures.</p><span class="go">Open &rarr;</span></a><a class="xcard rv" href="dashboard.html"><span class="n">05</span><h3>Dashboard</h3><p>Screenshots of the live cluster dashboard.</p><span class="go">Open &rarr;</span></a><a class="xcard rv" href="docs.html"><span class="n">06</span><h3>Docs</h3><p>Quick start guides and the API reference.</p><span class="go">Open &rarr;</span></a></div></div>
+  </section>
+  <section class="pad" id="faq" style="padding-top:0">
+    <div class="container"><h2>Questions</h2><div class="faq">
+      <details class="rv"><summary>What happens if the leader node fails?</summary><p>The remaining nodes hold a Raft election and pick a new leader automatically. Clients follow the new leader using NOT_LEADER hints, so the cache stays available.</p></details>
+      <details class="rv"><summary>How many nodes can I lose?</summary><p>With 4+2 erasure coding, data survives the loss of up to 2 nodes. Writes need a majority of the 5-node quorum to commit.</p></details>
+      <details class="rv"><summary>Can I get stale reads?</summary><p>Not by default. Each key can use StrictNoStale or ToleratesStale, so you choose the trade-off per key.</p></details>
+      <details class="rv"><summary>What is it written in?</summary><p>Go, using hashicorp/raft for consensus, PebbleDB for storage and gRPC for client communication.</p></details>
+    </div></div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="ftop">
+      <div><a class="brand" href="index.html">CDCS</a><p>Consistent Distributed Cache System</p><span class="tag">v0.1.0</span></div>
+      <div><h4>Product</h4><a href="what-is-cdcs.html">Product</a><a href="features.html">Features</a><a href="architecture.html">Architecture</a><a href="performance.html">Performance</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a></div>
+      <div><h4>Connect</h4>
+        <a href="mailto:cdcs.off@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/krish-bhattad-2925a5386" target="_blank" rel="noreferrer">Krish Bhattad on LinkedIn</a>
+        <a href="https://www.linkedin.com/in/omisha-iyer-17a78a397" target="_blank" rel="noreferrer">Omisha Iyer on LinkedIn</a>
+        <a href="https://github.com/omisha123/CDCS" target="_blank" rel="noreferrer">GitHub</a></div>
+    </div>
+    <p class="copy">&copy; CDCS 2026. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="totop" id="top" aria-label="Back to top">&uarr;</button>
+<script src="script.js"></script>
+</body>
+</html>
